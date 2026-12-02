@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 
 @Service
 public class NetworkEventService {
@@ -37,6 +38,18 @@ public class NetworkEventService {
             throw new InvalidRequestException("from must be earlier than to.");
         }
         return repository.summarize(towerId, from, to);
+    }
+
+    @Transactional(readOnly = true)
+    public List<RecentEvent> findRecent(int limit, String towerId) {
+        if (limit < 1 || limit > 100) {
+            throw new InvalidRequestException("limit must be between 1 and 100.");
+        }
+        String normalizedTowerId = towerId == null ? null : towerId.trim();
+        if (normalizedTowerId != null && normalizedTowerId.isEmpty()) {
+            throw new InvalidRequestException("towerId must not be blank.");
+        }
+        return repository.findRecent(limit, normalizedTowerId);
     }
 
     private void validateEvent(EventIngestRequest event) {

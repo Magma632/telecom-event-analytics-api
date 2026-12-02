@@ -4,6 +4,7 @@ import com.aniketgupta.networkanalytics.event.EventBatchRequest;
 import com.aniketgupta.networkanalytics.event.EventIngestRequest;
 import com.aniketgupta.networkanalytics.event.EventType;
 import com.aniketgupta.networkanalytics.event.IngestResponse;
+import com.aniketgupta.networkanalytics.event.RecentEvent;
 import com.aniketgupta.networkanalytics.event.TowerMetrics;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -124,6 +125,24 @@ class NetworkEventApiIntegrationTest {
         assertEquals(0, response.getBody().eventCount());
         assertEquals(0, response.getBody().totalBytesTransferred());
         assertNull(response.getBody().averageLatencyMs());
+    }
+
+    @Test
+    void recentEventsAreReturnedNewestFirstForTheSelectedTower() {
+        restTemplate.postForEntity("/api/v1/events", new EventBatchRequest(List.of(
+                event("recent-1", "tower-north-01", "2026-12-01T10:00:00Z", EventType.CONNECTION_SUCCESS, null, null),
+                event("recent-2", "tower-north-01", "2026-12-01T10:05:00Z", EventType.CONNECTION_FAILURE, null, null),
+                event("other-tower", "tower-south-02", "2026-12-01T10:10:00Z", EventType.CONNECTION_SUCCESS, null, null))),
+                IngestResponse.class);
+
+        ResponseEntity<RecentEvent[]> response = restTemplate.getForEntity(
+                "/api/v1/events?limit=5&towerId=tower-north-01", RecentEvent[].class);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertNotNull(response.getBody());
+        assertEquals(2, response.getBody().length);
+        assertEquals("recent-2", response.getBody()[0].eventId());
+        assertEquals("recent-1", response.getBody()[1].eventId());
     }
 
     private EventIngestRequest event(

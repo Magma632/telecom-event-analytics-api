@@ -13,7 +13,9 @@ Requirements: Docker Compose.
 docker compose up --build
 ~~~
 
-The API listens on port 8080. The database starts first, and Flyway creates the schema when the app connects. Health is available at `/actuator/health`.
+The dashboard is served at http://localhost:8080. The database starts first, and Flyway creates the schema when the app connects. Health is available at http://localhost:8080/actuator/health.
+
+Open the dashboard and choose **Load sample data** to populate it with the included synthetic events. Set the network node and time window, then apply the filters to inspect metrics and recent activity.
 
 To stop the services, use `docker compose down`. To also remove the local database volume, use `docker compose down -v`.
 
@@ -47,6 +49,7 @@ The response includes event, success, and failure counts, average latency for ev
 | --- | --- | --- |
 | `POST` | `/api/v1/events` | Validate and ingest a batch of events |
 | `GET` | `/api/v1/metrics/towers/{towerId}?from={timestamp}&to={timestamp}` | Aggregate a tower's events within a time window |
+| `GET` | `/api/v1/events?limit={1..100}&towerId={towerId}` | List the most recent events, optionally filtered by tower |
 | `GET` | `/actuator/health` | Application and database health |
 
 Errors use a JSON response with a timestamp, HTTP status, short error name, safe message, and request path. Database errors do not expose SQL details to clients.
@@ -84,4 +87,5 @@ GitHub Actions runs `mvn verify` on pushes to `main` and on pull requests.
 | `DB_PASSWORD` | `local-dev-only` | Local development password |
 | `DB_POOL_SIZE` | `10` | Maximum JDBC pool size |
 | `PORT` | `8080` | HTTP port |
+
 

@@ -3,6 +3,7 @@ package com.aniketgupta.networkanalytics.api;
 import com.aniketgupta.networkanalytics.event.EventBatchRequest;
 import com.aniketgupta.networkanalytics.event.IngestResponse;
 import com.aniketgupta.networkanalytics.event.NetworkEventService;
+import com.aniketgupta.networkanalytics.event.RecentEvent;
 import com.aniketgupta.networkanalytics.event.TowerMetrics;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -30,6 +32,13 @@ public class EventController {
     @PostMapping("/events")
     public ResponseEntity<IngestResponse> ingest(@Valid @RequestBody EventBatchRequest request) {
         return ResponseEntity.ok(service.ingest(request));
+    }
+
+    @GetMapping("/events")
+    public List<RecentEvent> recentEvents(
+            @RequestParam(defaultValue = "10") int limit,
+            @RequestParam(required = false) String towerId) {
+        return service.findRecent(limit, towerId);
     }
 
     @GetMapping("/metrics/towers/{towerId}")

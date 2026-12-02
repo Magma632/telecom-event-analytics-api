@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122b25">
+  <meta name="description" content="A live dashboard for synthetic telecom network events and tower health.">
+  <title>Network overview | Northstar</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Northstar home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M5 22h7l4-11 7 20 4-9h8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>northstar</strong><small>NETWORK INTELLIGENCE</small></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <a class="nav-link active" href="#overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></svg>
+          <span>Overview</span><span class="nav-indicator" aria-hidden="true"></span>
+        </a>
+        <a class="nav-link" href="#activity">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3l2.2-6 4.2 12 2.1-6H20"/><circle cx="12" cy="12" r="9"/></svg>
+          <span>Event stream</span>
+        </a>
+        <a class="nav-link" href="#api">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>
+          <span>API reference</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-status">
+        <span class="status-orb" id="sidebar-orb" aria-hidden="true"></span>
+        <div><strong>API connection</strong><small id="sidebar-status">Checking service…</small></div>
+        <span class="status-chevron" aria-hidden="true">›</span>
+      </div>
+      <div class="sidebar-footer">
+        <span class="avatar" aria-hidden="true">N</span>
+        <span class="profile-copy"><strong>Network team</strong><small>Demo workspace</small></span>
+        <span class="profile-menu" aria-hidden="true">···</span>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><strong>Network overview</strong></div>
+        <div class="topbar-actions">
+          <span class="connection-pill" id="connection-pill"><span class="status-orb" id="header-orb"></span><span id="header-status">Connecting</span></span>
+          <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh dashboard" title="Refresh dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.7 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5m10.3 3a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>
+          </button>
+          <span class="top-avatar" aria-label="Northstar workspace">N</span>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-heading" id="overview">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span>NETWORK INTELLIGENCE</div>
+            <h1>Your network,<br><span>in clear focus.</span></h1>
+            <p class="page-intro">A clear view of connection quality, latency, and usage across your network.</p>
+          </div>
+          <button class="primary-button" id="seed-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Load sample data</span>
+          </button>
+        </section>
+
+        <div class="api-warning" id="api-warning" role="status" hidden>
+          <span class="warning-icon" aria-hidden="true">!</span>
+          <div><strong>Dashboard can't reach the API.</strong><span>Start the project with Docker Compose, then refresh this page.</span></div>
+          <button class="text-button" id="warning-refresh" type="button">Try again</button>
+        </div>
+
+        <section class="filter-bar" aria-label="Dashboard filters">
+          <div class="filter-field tower-field">
+            <label for="tower-input">NETWORK NODE</label>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg>
+              <input id="tower-input" type="text" value="tower-north-01" maxlength="64" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <span class="filter-divider" aria-hidden="true"></span>
+          <div class="filter-field">
+            <label for="range-select">TIME WINDOW</label>
+            <div class="select-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>
+              <select id="range-select">
+                <option value="24h">Last 24 hours</option>
+                <option value="7d" selected>Last 7 days</option>
+                <option value="30d">Last 30 days</option>
+              </select>
+              <svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+            </div>
+          </div>
+          <button class="filter-button" id="apply-button" type="button">Apply filters</button>
+        </section>
+
+        <section class="metrics-grid" aria-label="Network summary">
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg></span><span class="metric-context">SELECTED WINDOW</span></div>
+            <div class="metric-value" id="event-count">—</div>
+            <div class="metric-label">Events processed</div>
+            <div class="metric-foot"><span class="foot-dot"></span><span>Across this network node</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon lime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.2 4.2L19 6.5"/></svg></span><span class="metric-context">CONNECTIONS</span></div>
+            <div class="metric-value" id="success-rate">—<small>%</small></div>
+            <div class="metric-label">Success rate</div>
+            <div class="metric-foot"><span class="foot-dot green"></span><span id="success-detail">Waiting for events</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3l2.2-6 4.2 12 2.1-6H20"/></svg></span><span class="metric-context">RESPONSE TIME</span></div>
+            <div class="metric-value" id="average-latency">—<small>ms</small></div>
+            <div class="metric-label">Average latency</div>
+            <div class="metric-foot"><span class="foot-dot blue-dot"></span><span>From recorded latency samples</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon peach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M17 7.5c0-1.4-1.7-2.5-4-2.5S9 6.1 9 7.5 10.7 10 13 10s4 1.1 4 2.5-1.7 2.5-4 2.5-4-1.1-4-2.5"/></svg></span><span class="metric-context">TOTAL USAGE</span></div>
+            <div class="metric-value" id="bytes-transferred">—</div>
+            <div class="metric-label">Data transferred</div>
+            <div class="metric-foot"><span class="foot-dot orange-dot"></span><span>Reported by data usage events</span></div>
+          </article>
+        </section>
+
+        <section class="insights-grid" aria-label="Network insights">
+          <article class="panel composition-panel">
+            <div class="panel-heading">
+              <div><div class="panel-kicker">AT A GLANCE</div><h2>Event composition</h2></div>
+              <span class="panel-menu" aria-hidden="true">···</span>
+            </div>
+            <div class="composition-content">
+              <div class="donut-wrap">
+                <div class="donut" id="event-donut" role="img" aria-label="No events recorded">
+                  <div class="donut-center"><strong id="donut-total">0</strong><span>total events</span></div>
+                </div>
+              </div>
+              <div class="legend">
+                <div class="legend-row"><span class="legend-swatch success-swatch"></span><span class="legend-name">Connected</span><strong id="connected-count">0</strong></div>
+                <div class="legend-row"><span class="legend-swatch failure-swatch"></span><span class="legend-name">Failed</span><strong id="failed-count">0</strong></div>
+                <div class="legend-row"><span class="legend-swatch other-swatch"></span><span class="legend-name">Other signals</span><strong id="other-count">0</strong></div>
+                <p class="legend-note">Other signals include latency and data usage events.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel reliability-panel">
+            <div class="panel-heading">
+              <div><div class="panel-kicker">CONNECTION HEALTH</div><h2>Reliability snapshot</h2></div>
+              <span class="health-label" id="health-label"><span class="status-orb"></span> Awaiting data</span>
+            </div>
+            <div class="reliability-number"><strong id="reliability-value">—</strong><span>%</span><small>of connection attempts succeeded</small></div>
+            <div class="progress-track"><span class="progress-fill" id="reliability-bar"></span></div>
+            <div class="reliability-meta"><span><i class="meta-dot green"></i><span id="reliability-successes">0 connected</span></span><span><i class="meta-dot red"></i><span id="reliability-failures">0 failed</span></span></div>
+            <div class="insight-note"><span class="sparkle" aria-hidden="true">✳</span><span id="reliability-note">Load sample data to see a network health summary.</span></div>
+          </article>
+        </section>
+
+        <section class="panel activity-panel" id="activity">
+          <div class="panel-heading activity-heading">
+            <div><div class="panel-kicker">LIVE SIGNALS</div><h2>Recent activity</h2><p class="panel-subtitle">The latest events from the selected node.</p></div>
+            <span class="live-tag"><span class="live-dot"></span>EVENT FEED</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">EVENT</th><th scope="col">TYPE</th><th scope="col">TIME</th><th scope="col">DETAIL</th></tr></thead>
+              <tbody id="event-rows"><tr><td colspan="4" class="empty-cell">No events yet. Load the sample data to explore the dashboard.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="event-feed-count">Showing the latest events</span><span class="synthetic-note"><span class="synthetic-dot"></span>Synthetic demo data</span></div>
+        </section>
+
+        <section class="api-reference" id="api">
+          <div><div class="panel-kicker">BUILT FOR EXPLORATION</div><h2>Simple, documented endpoints.</h2><p>Run the service locally and inspect the same data through the API.</p></div>
+          <div class="endpoint-list">
+            <div class="endpoint"><span class="method post">POST</span><code>/api/v1/events</code><span>Ingest a batch</span></div>
+            <div class="endpoint"><span class="method get">GET</span><code>/api/v1/metrics/towers/{towerId}</code><span>Read metrics</span></div>
+            <div class="endpoint"><span class="method get">GET</span><code>/api/v1/events</code><span>Browse recent events</span></div>
+          </div>
+        </section>
+
+        <footer class="page-footer"><span>Northstar · Telecom Event Analytics</span><span>Built with synthetic data for learning</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

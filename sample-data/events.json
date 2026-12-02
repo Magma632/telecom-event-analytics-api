@@ -1,27 +1,27 @@
 {
   "events": [
     {
-      "eventId": "demo-agra-001",
+      "eventId": "demo-north-001",
       "towerId": "tower-north-01",
       "occurredAt": "2026-12-01T10:00:00Z",
       "eventType": "CONNECTION_SUCCESS",
       "latencyMs": 42
     },
     {
-      "eventId": "demo-agra-002",
+      "eventId": "demo-north-002",
       "towerId": "tower-north-01",
       "occurredAt": "2026-12-01T10:02:00Z",
       "eventType": "CONNECTION_FAILURE"
     },
     {
-      "eventId": "demo-agra-003",
+      "eventId": "demo-north-003",
       "towerId": "tower-north-01",
       "occurredAt": "2026-12-01T10:03:00Z",
       "eventType": "LATENCY_SAMPLE",
       "latencyMs": 125
     },
     {
-      "eventId": "demo-agra-004",
+      "eventId": "demo-north-004",
       "towerId": "tower-north-01",
       "occurredAt": "2026-12-01T10:04:00Z",
       "eventType": "DATA_USAGE",

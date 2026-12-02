@@ -68,10 +68,18 @@ class NetworkEventServiceTest {
         assertEquals(1, repository.summaryCalls);
     }
 
+    @Test
+    void recentEventLimitMustStayWithinTheDocumentedBounds() {
+        assertThrows(InvalidRequestException.class, () -> service.findRecent(0, null));
+        assertThrows(InvalidRequestException.class, () -> service.findRecent(101, null));
+        assertEquals(0, repository.recentCalls);
+    }
+
     private static class FakeRepository implements NetworkEventRepository {
         private final Set<String> eventIds = new HashSet<>();
         private int insertCalls;
         private int summaryCalls;
+        private int recentCalls;
 
         @Override
         public int insertIfAbsent(NetworkEvent event) {
@@ -83,6 +91,12 @@ class NetworkEventServiceTest {
         public TowerMetrics summarize(String towerId, OffsetDateTime from, OffsetDateTime to) {
             summaryCalls++;
             return new TowerMetrics(towerId, 0, 0, 0, null, 0, from, to);
+        }
+
+        @Override
+        public List<RecentEvent> findRecent(int limit, String towerId) {
+            recentCalls++;
+            return List.of();
         }
     }
 }
