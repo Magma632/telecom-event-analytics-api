@@ -26,7 +26,7 @@ The compose file uses local development credentials. Set `POSTGRES_PASSWORD` in 
 Vercel deploys the Spring Boot API and dashboard together from the root `Dockerfile`. The container is stateless, so connect it to a managed PostgreSQL database; Vercel does not run the Compose database as a persistent service. The `vercel.json` file selects Vercel's container runtime.
 
 1. Import this GitHub repository into Vercel and use the **Hobby** plan for a personal demo.
-2. Create a managed PostgreSQL database, such as a Neon Free project, and connect it to the Vercel project. The Neon integration supplies `PGHOST`, `PGDATABASE`, `PGUSER`, and `PGPASSWORD`.
+2. Create a managed PostgreSQL database, such as a Neon Free project, and connect it to the Vercel project. The Neon integration supplies `PGHOST`, `POSTGRES_DATABASE`, `POSTGRES_USER`, and `POSTGRES_PASSWORD`.
 3. In Vercel, add these environment variables for Production:
 
    | Variable | Value |
@@ -103,7 +103,7 @@ GitHub Actions runs `mvn verify` on pushes to `main` and on pull requests.
 | `DB_URL` | `jdbc:postgresql://localhost:5432/network_analytics` | JDBC connection URL |
 | `DB_USERNAME` | `network_app` | Database user |
 | `DB_PASSWORD` | `local-dev-only` | Local development password |
-| `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` | — | Optional managed PostgreSQL connection variables |
+| `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `POSTGRES_DATABASE`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | — | Optional managed PostgreSQL connection variables |
 | `DB_SSLMODE` | `disable` | PostgreSQL SSL mode; use `require` for Neon |
 | `DB_POOL_SIZE` | `10` | Maximum JDBC pool size |
 | `PORT` | `8080` | HTTP port |
