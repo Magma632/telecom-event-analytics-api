@@ -85,4 +85,3 @@ GitHub Actions runs `mvn verify` on pushes to `main` and on pull requests.
 | `DB_POOL_SIZE` | `10` | Maximum JDBC pool size |
 | `PORT` | `8080` | HTTP port |
 
-
