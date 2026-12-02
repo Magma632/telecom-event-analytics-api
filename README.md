@@ -21,6 +21,26 @@ To stop the services, use `docker compose down`. To also remove the local databa
 
 The compose file uses local development credentials. Set `POSTGRES_PASSWORD` in your environment before starting if you need a different local password. Do not use the sample credentials for a public deployment.
 
+## Deploy on Vercel
+
+Vercel deploys the Spring Boot API and dashboard together from the root `Dockerfile`. The container is stateless, so connect it to a managed PostgreSQL database; Vercel does not run the Compose database as a persistent service. The `vercel.json` file selects Vercel's container runtime.
+
+1. Import this GitHub repository into Vercel and use the **Hobby** plan for a personal demo.
+2. Create a managed PostgreSQL database, such as a Neon Free project, and use its pooled connection endpoint if available.
+3. In the Vercel project settings, add these environment variables for Production:
+
+   | Variable | Value |
+   | --- | --- |
+   | `DB_URL` | `jdbc:postgresql://<host>:5432/<database>?sslmode=require` |
+   | `DB_USERNAME` | Database username from the provider |
+   | `DB_PASSWORD` | Database password from the provider |
+   | `DB_POOL_SIZE` | `2` |
+
+   Keep credentials in Vercel settings; never commit them to this repository. Vercel supplies `PORT`, which Spring Boot uses automatically.
+4. Deploy the project. Flyway creates the database schema on startup, and the dashboard is available at the deployment's root URL.
+
+This is a public portfolio demo with no authentication. Use only synthetic data; do not send real subscriber information or treat it as a production service. Check the hosting provider's usage limits before sharing the deployment widely.
+
 ## Ingest sample events
 
 ~~~bash
@@ -87,5 +107,4 @@ GitHub Actions runs `mvn verify` on pushes to `main` and on pull requests.
 | `DB_PASSWORD` | `local-dev-only` | Local development password |
 | `DB_POOL_SIZE` | `10` | Maximum JDBC pool size |
 | `PORT` | `8080` | HTTP port |
-
 
